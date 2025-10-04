@@ -37,29 +37,44 @@ const question1 = () => {
  * Question 2
  */
 const question2 = () => {
-  const taskName = __YOUR_CODE_HERE__;
-  const addTodoButton = __YOUR_CODE_HERE__;
-  const todoListUl = __YOUR_CODE_HERE__;
+  const taskName = document.getElementById("task-name");
+  const addTodoButton = document.getElementById("add-todo");
+  const todoListUl = document.getElementById("todo-list");
 
   /** YOUR CODE HERE */
+  addTodoButton.addEventListener('click', () => {
+    const name = taskName.value.trim();   
+    if (!name) return;
 
+    const li = document.createElement('li');
+    li.textContent = name;
+    todoListUl.append(li);
+
+    taskName.value = '';                  
+    taskName.focus();                     
+  });
 };
 
 /**
  * Question 3
  */
 const question3 = () => {
-  const firstNameInput = __YOUR_CODE_HERE__;
-  const lastNameInput = __YOUR_CODE_HERE__;
-  const message = __YOUR_CODE_HERE__;
+  const firstNameInput = document.getElementById("first-name");
+  const lastNameInput = document.getElementById("last-name");
+  const message = document.getElementById("message");
 
   // using this function is reccomended but not necessary
   const updateMessage = () => {
-    /** YOUR CODE HERE */
-
+    const parts = [firstNameInput.value.trim(), lastNameInput.value.trim()].filter(Boolean);
+    const fullName = parts.join(" ");
+    message.textContent = `Hello ${fullName}!`;
   };
 
-  /** YOUR CODE HERE */
+  firstNameInput.addEventListener("input", updateMessage);
+  lastNameInput.addEventListener("input", updateMessage);
+
+  // initialize on load (in case fields have prefilled values)
+  updateMessage();
 
 };
 
